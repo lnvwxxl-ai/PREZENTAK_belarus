@@ -1,5 +1,5 @@
 const OWNER = "Invwxxl-ai";
-const REPO = "Prezentak_by";
+const REPO = "PREZENTAK_belarus";
 const FILE_PATH = "presentations.json";
 let currentList = new Array();
 
