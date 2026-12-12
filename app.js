@@ -60,7 +60,7 @@ async function saveToGitHub(newList, st) {
   });
   if (put.ok) { st.textContent = "✅ Готово! Выложено на сайт."; renderCards(newList); return true; }
   const err = await put.json();
-  st.textContent = "❌ Ошибка GitHub: " + (err.message || "проверь токен");
+  st.textContent = "❌ Ошибка GitHub: " + (err.message || "проверь права токена");
   return false;
 }
 
@@ -73,8 +73,7 @@ async function publishPresentation() {
   const st = document.getElementById("statusText"), btn = document.getElementById("pubBtn");
   if (!title) { st.textContent = "❌ Введи название!"; return; }
   btn.disabled = true;
-  const updated = new Array({ title: title, slides: slides, tag: tag, desc: desc, link: link }).concat(currentList);
-  const ok = await saveToGitHub(updated, st);
+  const ok = await saveToGitHub(new Array({ title: title, slides: slides, tag: tag, desc: desc, link: link }).concat(currentList), st);
   if (ok) {
     document.getElementById("pTitle").value = "";
     document.getElementById("pSlides").value = "";
